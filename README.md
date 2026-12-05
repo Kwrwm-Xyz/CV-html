@@ -36,3 +36,12 @@ https://kwrwm-xyz.github.io/kwrwm-cv/
 
 GitHub Pages only serves static files, so the contact form needs the Node.js server
 hosted elsewhere (for example Render) with a MongoDB Atlas database.
+
+## Downloadable CV (PDF)
+
+The "Download CV (PDF)" button serves `public/Kwrwmsat-Basumatary-CV.pdf`, which is generated
+from `public/cv.html` (a one-page A4 layout). After editing `cv.html`, rebuild the PDF with:
+
+```
+npm run build:cv
+```
