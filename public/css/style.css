@@ -218,6 +218,7 @@ hr.dots { border: none; height: 1px; width: 120px; background: linear-gradient(9
 .logo-stack img[src*="nodejs"] { width: 150px; }
 .logo-stack img[src*="expressjs"] { width: 170px; }
 .logo-stack img[src*="skill2"] { width: 170px; }
+.logo-stack img[src*="python"] { width: 80px; }
 .skill-row h3 { font-size: 1.2rem; margin-bottom: 0.2rem; }
 .skill-row p { color: var(--muted); font-size: 0.95rem; }
 .skill { margin-top: 0.9rem; }
