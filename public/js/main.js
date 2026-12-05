@@ -12,9 +12,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const small = window.innerWidth < 680;
     const isHero = sky.classList.contains('top-container');
     const count = small ? 3 : 5;
+    // On the hero, measure where the name and mountain are (relative to the hero)
+    const skyTop = sky.getBoundingClientRect().top;
+    const relTop = (sel, edge) => {
+      const el = sky.querySelector(sel);
+      return el ? el.getBoundingClientRect()[edge] - skyTop : 0;
+    };
+    const nameBottom = relTop('h1', 'bottom');
+    const mountainTop = relTop('.mountain', 'top');
     for (let i = 0; i < count; i++) {
       const depth = Math.random();                       // 0 = far, 1 = near
       const w = (small ? 90 : 130) + depth * (small ? 70 : 140);
+      const h = w * 0.39;                                // cloud.png aspect ratio
+      let top;
+      if (!isHero) top = `${rnd(0, 12)}%`;
+      // first cloud: only its upper part drifts behind the bottom of the name
+      else if (i === 0) top = `${nameBottom - h * rnd(0.25, 0.4)}px`;
+      // the rest drift around the mountain peak and pass behind it
+      else top = `${mountainTop - h * 0.6 + rnd(0, small ? 60 : 110)}px`;
       const dur = 140 - depth * 60;                      // near clouds move faster
       const cloud = document.createElement('img');
       cloud.src = 'images/cloud.png';
@@ -25,8 +40,11 @@ document.addEventListener('DOMContentLoaded', () => {
       cloud.style.setProperty('--o', (0.7 + depth * 0.3).toFixed(2));
       cloud.style.setProperty('--dur', `${dur}s`);
       // spread clouds evenly across the sky so it never looks empty
-      cloud.style.setProperty('--delay', `${-((i + rnd(0, 0.6)) / count) * dur}s`);
-      cloud.style.setProperty('--top', `${isHero ? rnd(4, 42) : rnd(0, 12)}%`);
+      const vw = window.innerWidth;
+      // name cloud starts somewhere under the name; others spread across the sky
+      const spot = isHero && i === 0 ? (vw * rnd(0.2, 0.5) + 320) / (vw + 360) : (i + rnd(0, 0.6)) / count;
+      cloud.style.setProperty('--delay', `${-spot * dur}s`);
+      cloud.style.setProperty('--top', top);
       if (calm) cloud.style.left = `${rnd(0, 80)}%`;
       sky.prepend(cloud);
     }
