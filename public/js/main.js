@@ -119,13 +119,4 @@ document.addEventListener('DOMContentLoaded', () => {
   } else {
     skills.forEach(fill);
   }
-
-  // "Download CV" → browser print dialog (Save as PDF)
-  const printBtn = document.getElementById('printCv');
-  if (printBtn) {
-    printBtn.addEventListener('click', () => {
-      skills.forEach(fill);
-      window.print();
-    });
-  }
 });
