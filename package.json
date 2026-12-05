@@ -1,0 +1,17 @@
+{
+  "name": "cv-website",
+  "version": "1.0.0",
+  "description": "Professional CV website for Kwrwmsat Basumatary with a Node.js + MongoDB contact form",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "author": "Kwrwmsat Basumatary",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.2"
+  }
+}
