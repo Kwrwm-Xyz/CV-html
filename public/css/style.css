@@ -280,6 +280,8 @@ hr.dots { border: none; height: 1px; width: 120px; background: linear-gradient(9
   box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.15);
 }
 .form-group .invalid { border-color: #dc2626; }
+.form-group textarea { min-height: 240px; resize: vertical; line-height: 1.6; }
+.form-group .hint { color: var(--muted); font-size: 0.8rem; margin-top: 0.3rem; }
 #contactForm .btn { width: 100%; padding: 0.85rem; font-size: 1rem; }
 .form-status { margin-top: 1rem; font-weight: 500; text-align: center; }
 .form-status.success { color: #15803d; }
