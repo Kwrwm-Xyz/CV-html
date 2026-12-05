@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Kwrwmsat Basumatary – Full-Stack Web Developer.">
+  <title>Contact | Kwrwmsat Basumatary</title>
+  <link rel="icon" href="images/profile.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">KB<span>.</span></a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links">
+        <a href="index.html#about">About</a>
+        <a href="index.html#experience">Projects</a>
+        <a href="index.html#education">Education</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="hobbies.html">Interests</a>
+        <a href="contact.html" class="btn btn-sm active">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h1 class="section-title">Get in Touch</h1>
+      <div class="grid contact-grid">
+        <aside class="card contact-info">
+          <h3>Contact Details</h3>
+          <p>Have a project, job opportunity or question? Send a message and I'll get back to you as soon as possible.</p>
+          <ul class="contact-list">
+            <li><strong>Email</strong><a href="mailto:kwrwmsatbasumatary9@gmail.com">kwrwmsatbasumatary9@gmail.com</a></li>
+            <li><strong>Location</strong><span>Guwahati, Assam, India</span></li>
+            <!-- TODO: replace "#" with your real profile links -->
+            <li><strong>LinkedIn</strong><a href="#" target="_blank" rel="noopener">linkedin.com/in/your-profile</a></li>
+            <li><strong>GitHub</strong><a href="#" target="_blank" rel="noopener">github.com/your-username</a></li>
+            <li><strong>Instagram</strong><a href="#" target="_blank" rel="noopener">instagram.com/your-handle</a></li>
+          </ul>
+        </aside>
+
+        <div class="card">
+          <h3>Send a Message</h3>
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name *</label>
+                <input type="text" id="firstName" name="firstName" required maxlength="50" autocomplete="given-name">
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" name="lastName" maxlength="50" autocomplete="family-name">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required autocomplete="email">
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number" autocomplete="tel">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" maxlength="120">
+            </div>
+            <div class="form-group">
+              <label for="message">Message *</label>
+              <textarea id="message" name="message" rows="6" required maxlength="2000" placeholder="Type your message here..."></textarea>
+            </div>
+            <button type="submit" class="btn" id="submitBtn">Send Message</button>
+            <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Kwrwmsat Basumatary. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>
