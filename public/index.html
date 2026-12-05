@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Kwrwmsat Basumatary – Full-Stack Web Developer (BCA, Pandu College, Gauhati University). Skilled in HTML, CSS, JavaScript, React, Node.js, Express and MongoDB.">
   <title>Kwrwmsat Basumatary | Full-Stack Web Developer</title>
-  <link rel="icon" href="images/profile.png">
+  <link rel="icon" href="images/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Montserrat:wght@400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="index.html" class="brand">KB<span>.</span></a>
+      <a href="index.html" class="brand">Kwrwm<span>.</span></a>
       <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
       <nav class="nav-links">
         <a href="#about">About</a>
@@ -28,34 +28,39 @@
   </header>
 
   <main>
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-inner">
-        <img src="images/profile.png" alt="Portrait of Kwrwmsat Basumatary" class="avatar" width="200" height="200">
-        <div class="hero-text">
-          <p class="eyebrow">Hello, I'm</p>
-          <h1>Kwrwmsat Basumatary</h1>
-          <h2 class="role">Full-Stack Web Developer</h2>
-          <p class="summary">
-            BCA graduate building responsive, scalable web applications with the
-            MERN stack. Focused on clean code, good user experience and reliable back-end systems.
-          </p>
+    <!-- Hero: clouds & mountain -->
+    <section class="top-container">
+      <div class="sky-birds" aria-hidden="true">
+        <div class="bird b1"></div><div class="bird b2"></div><div class="bird b3"></div><div class="bird b4"></div>
+      </div>
+      <img class="cloud first" src="images/cloud.png" alt="" aria-hidden="true">
+      <h1>I'm Kwrwm.</h1>
+      <p class="introo">a full-stack web <span class="dev">dev</span>eloper.</p>
+      <div class="hero-actions">
+        <a href="contact.html" class="btn">Contact Me</a>
+        <button type="button" class="btn btn-outline" id="printCv">Download CV (PDF)</button>
+      </div>
+      <img class="cloud second" src="images/cloud.png" alt="" aria-hidden="true">
+      <img class="mountain" src="images/mountain.png" alt="" aria-hidden="true">
+    </section>
+
+    <!-- Profile + summary -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="profile">
+          <img src="images/profile.png" alt="Portrait of Kwrwmsat Basumatary" class="avatar" width="200" height="200">
+          <h2>Hello.</h2>
+          <p class="role">Kwrwmsat Basumatary · Full-Stack Web Developer</p>
+          <p class="summary">BCA graduate building responsive, scalable web applications with the MERN stack, focused on clean code, good user experience and reliable back-end systems.</p>
           <ul class="meta">
             <li>📍 Guwahati, Assam, India</li>
             <li>🎓 BCA, Gauhati University (2025)</li>
             <li>✉️ <a href="mailto:kwrwmsatbasumatary9@gmail.com">kwrwmsatbasumatary9@gmail.com</a></li>
           </ul>
-          <div class="hero-actions">
-            <a href="contact.html" class="btn">Get in Touch</a>
-            <button type="button" class="btn btn-outline" id="printCv">Download CV (PDF)</button>
-          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- About -->
-    <section id="about" class="section">
-      <div class="container">
+        <hr class="dots" style="margin: 3.5rem auto;">
+
         <h2 class="section-title">Professional Summary</h2>
         <div class="card">
           <p>
@@ -138,17 +143,25 @@
     <!-- Skills -->
     <section id="skills" class="section section-alt">
       <div class="container">
-        <h2 class="section-title">Technical Skills</h2>
-        <div class="grid grid-2">
-          <div class="card">
-            <h3>Front-End</h3>
+        <h2 class="section-title">My Skills.</h2>
+
+        <div class="skill-row">
+          <img src="images/skills.png" alt="Illustration: HTML, CSS and JavaScript">
+          <div>
+            <h3>HTML, CSS &amp; JavaScript</h3>
+            <p>Building modern, responsive websites with clean and efficient code.</p>
             <div class="skill" data-level="95"><span>HTML5</span><div class="bar"><i></i></div></div>
             <div class="skill" data-level="90"><span>CSS3</span><div class="bar"><i></i></div></div>
             <div class="skill" data-level="85"><span>JavaScript</span><div class="bar"><i></i></div></div>
             <div class="skill" data-level="60"><span>React</span><div class="bar"><i></i></div></div>
           </div>
-          <div class="card">
-            <h3>Back-End &amp; Tools</h3>
+        </div>
+
+        <div class="skill-row reverse">
+          <img src="images/skill2.png" alt="Illustration: MongoDB">
+          <div>
+            <h3>Node.js, Express &amp; MongoDB</h3>
+            <p>Handling back-end data in full-stack applications, with database design and API integration.</p>
             <div class="skill" data-level="55"><span>Node.js / Express</span><div class="bar"><i></i></div></div>
             <div class="skill" data-level="50"><span>MongoDB</span><div class="bar"><i></i></div></div>
             <div class="skill" data-level="45"><span>Python</span><div class="bar"><i></i></div></div>
@@ -158,20 +171,24 @@
       </div>
     </section>
 
-    <!-- CTA -->
+    <!-- Get in touch -->
     <section class="section cta">
       <div class="container">
-        <h2>Let's work together</h2>
-        <p>Open to full-time roles, internships and freelance web projects.</p>
-        <a href="contact.html" class="btn btn-light">Contact Me</a>
+        <hr class="dots" style="margin-bottom: 3rem;">
+        <h2>Get In Touch</h2>
+        <h3>Have a project?</h3>
+        <p>I'm open to full-time roles, collaborations and freelance projects. Feel free to reach out!</p>
+        <a href="contact.html" class="btn">CONTACT ME</a>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <p>&copy; <span id="year"></span> Kwrwmsat Basumatary. All rights reserved.</p>
-    </div>
+  <footer class="bottom-container">
+    <!-- TODO: replace "#" with your real profile links -->
+    <a class="footer-link" href="#" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="footer-link" href="#" target="_blank" rel="noopener">GitHub</a>
+    <a class="footer-link" href="mailto:kwrwmsatbasumatary9@gmail.com">Email</a>
+    <p class="copyright">© <span id="year"></span> Kwrwmsat Basumatary. All rights reserved.</p>
   </footer>
 
   <script src="js/main.js"></script>
