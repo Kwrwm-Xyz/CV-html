@@ -57,6 +57,10 @@ img { max-width: 100%; display: block; }
 .btn-outline { background: transparent; color: var(--navy); }
 .btn-outline:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
 .btn-light { background: #fff; border-color: #fff; color: var(--navy); }
+.btn-gold { background: var(--gold); border-color: var(--gold); color: #fff; }
+.btn-gold:hover { background: #b3841f; border-color: #b3841f; color: #fff; box-shadow: 0 6px 16px rgba(201, 154, 46, 0.35); }
+.hero-projects { flex-basis: 100%; display: flex; justify-content: center; }
+.hero-projects .btn::after { content: " ↓"; }
 .btn-sm { padding: 0.4rem 1rem; font-size: 0.85rem; }
 
 /* ========== Navbar ========== */
