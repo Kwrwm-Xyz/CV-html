@@ -210,6 +210,12 @@ hr.dots { border: none; height: 1px; width: 120px; background: linear-gradient(9
 .timeline-item .card:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(15, 41, 66, 0.1); }
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 .tags li { background: var(--sky-soft); color: var(--blue); font-size: 0.76rem; font-weight: 600; padding: 0.2rem 0.75rem; border-radius: 999px; }
+.project-link {
+  display: inline-block; margin-top: 1rem; padding: 0.45rem 1rem; border-radius: 8px;
+  background: var(--navy); color: #fff; font-size: 0.85rem; font-weight: 600;
+  transition: background 0.2s, transform 0.2s;
+}
+.project-link:hover { background: var(--blue); color: #fff; transform: translateY(-1px); }
 
 /* ========== Education ========== */
 .edu { border-top: 3px solid var(--blue); }
