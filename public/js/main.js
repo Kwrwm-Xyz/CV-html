@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Animate skill bars when they scroll into view
   const skills = document.querySelectorAll('.skill');
   const fill = (el) => { el.querySelector('.bar i').style.width = `${el.dataset.level}%`; };
+  skills.forEach((el) => { el.querySelector('span').dataset.pct = `${el.dataset.level}%`; });
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
