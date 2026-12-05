@@ -28,3 +28,11 @@ server.js        Express server
 | POST   | `/api/contact` | Save a contact message                               |
 | GET    | `/api/contact` | List messages (send header `x-admin-key: ADMIN_KEY`) |
 | GET    | `/api/health`  | Server and database status                           |
+
+## Live site
+
+The static website (everything in `public/`) is published with GitHub Pages:
+https://kwrwm-xyz.github.io/kwrwm-cv/
+
+GitHub Pages only serves static files, so the contact form needs the Node.js server
+hosted elsewhere (for example Render) with a MongoDB Atlas database.
