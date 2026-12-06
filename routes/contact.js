@@ -1,9 +1,10 @@
 const express = require('express');
 const Message = require('../models/Message');
+const { sendContactEmail } = require('../config/mailer');
 
 const router = express.Router();
 
-// POST /api/contact – save a message from the contact form
+// POST /api/contact – save a message from the contact form and email it to me
 router.post('/', async (req, res) => {
   try {
     const { firstName, lastName, email, phone, subject, message } = req.body;
@@ -15,7 +16,14 @@ router.post('/', async (req, res) => {
       subject,
       message,
     });
-    res.status(201).json({ success: true, id: saved._id });
+    // The message is already saved, so an email problem should not fail the request
+    let emailed = false;
+    try {
+      emailed = await sendContactEmail(saved);
+    } catch (mailErr) {
+      console.error(`Email not sent: ${mailErr.message}`);
+    }
+    res.status(201).json({ success: true, id: saved._id, emailed });
   } catch (err) {
     if (err.name === 'ValidationError') {
       const error = Object.values(err.errors).map((e) => e.message).join(', ');
