@@ -8,6 +8,11 @@ const connectDB = async () => {
     process.exit(1);
   }
 
+  if (uri.includes('<db_password>')) {
+    console.error('MONGODB_URI still contains <db_password>. Replace it with your Atlas database user password in .env.');
+    process.exit(1);
+  }
+
   try {
     const conn = await mongoose.connect(uri, {
       dbName: process.env.DB_NAME || 'cv_website',

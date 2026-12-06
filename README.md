@@ -45,3 +45,19 @@ from `public/cv.html` (a one-page A4 layout). After editing `cv.html`, rebuild t
 ```
 npm run build:cv
 ```
+
+## Contact form email (SMTP)
+
+Every message saved by `POST /api/contact` is also emailed to `MAIL_TO` with Reply-To set to the visitor.
+Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` in `.env` (for Gmail, use a 16-character App Password).
+If SMTP is not set, messages are only saved to MongoDB.
+
+## Hosting the API (Render + MongoDB Atlas)
+
+GitHub Pages only serves the static site, so the contact form calls the API hosted on Render
+(`data-api` on the form in `public/contact.html`).
+
+1. In MongoDB Atlas, allow network access from `0.0.0.0/0` and copy the `mongodb+srv://...` connection string.
+2. On [Render](https://render.com), choose **New > Blueprint** and select this repository; `render.yaml` sets everything up.
+3. Enter the secret values `MONGODB_URI` and `SMTP_PASS` when Render asks for them.
+4. If the service URL is not `https://kwrwm-cv.onrender.com`, update `data-api` in `public/contact.html`.
