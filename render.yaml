@@ -24,6 +24,11 @@ services:
         value: kwrwmhero3@gmail.com
       - key: SMTP_PASS
         sync: false
+      # Render's free plan blocks SMTP, so email goes through Brevo's HTTPS API there
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        value: kwrwmhero3@gmail.com
       - key: MAIL_TO
         value: kwrwmxyz@gmail.com
       - key: CORS_ORIGINS
