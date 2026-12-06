@@ -16,14 +16,11 @@ router.post('/', async (req, res) => {
       subject,
       message,
     });
-    // The message is already saved, so an email problem should not fail the request
-    let emailed = false;
-    try {
-      emailed = await sendContactEmail(saved);
-    } catch (mailErr) {
-      console.error(`Email not sent: ${mailErr.message}`);
-    }
-    res.status(201).json({ success: true, id: saved._id, emailed });
+    // The message is saved, so reply straight away and send the email in the background
+    res.status(201).json({ success: true, id: saved._id });
+    sendContactEmail(saved)
+      .then((sent) => sent && console.log(`Emailed message ${saved._id}`))
+      .catch((mailErr) => console.error(`Email not sent: ${mailErr.message}`));
   } catch (err) {
     if (err.name === 'ValidationError') {
       const error = Object.values(err.errors).map((e) => e.message).join(', ');
