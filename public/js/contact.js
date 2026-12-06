@@ -2,6 +2,8 @@
 const form = document.getElementById('contactForm');
 const statusEl = document.getElementById('formStatus');
 const submitBtn = document.getElementById('submitBtn');
+// Same server when run locally (npm start); the hosted API when the site is on GitHub Pages
+const API_BASE = location.hostname.endsWith('github.io') ? form.dataset.api : '';
 
 const showStatus = (text, type) => {
   statusEl.textContent = text;
@@ -35,7 +37,7 @@ form.addEventListener('submit', async (e) => {
   showStatus('', '');
 
   try {
-    const res = await fetch('/api/contact', {
+    const res = await fetch(`${API_BASE}/api/contact`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),

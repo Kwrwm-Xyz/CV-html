@@ -1,0 +1,30 @@
+# Render blueprint: hosts the Express API (and site) for free.
+# Secrets are entered in the Render dashboard, never committed.
+services:
+  - type: web
+    name: kwrwm-cv
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: DB_NAME
+        value: cv_website
+      - key: ADMIN_KEY
+        generateValue: true
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "465"
+      - key: SMTP_USER
+        value: kwrwmhero3@gmail.com
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_TO
+        value: kwrwmxyz@gmail.com
+      - key: CORS_ORIGINS
+        value: https://kwrwm-xyz.github.io,http://localhost:5000

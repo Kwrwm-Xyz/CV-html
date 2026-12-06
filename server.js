@@ -10,6 +10,22 @@ const PORT = process.env.PORT || 5000;
 
 app.use(express.json({ limit: '20kb' }));
 
+// Allow the GitHub Pages site (and local testing) to call this API from the browser
+const allowedOrigins = (process.env.CORS_ORIGINS || 'https://kwrwm-xyz.github.io,http://localhost:5000')
+  .split(',')
+  .map((o) => o.trim());
+app.use('/api', (req, res, next) => {
+  const origin = req.get('origin');
+  if (origin && allowedOrigins.includes(origin)) {
+    res.set('Access-Control-Allow-Origin', origin);
+    res.set('Vary', 'Origin');
+    res.set('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
+    res.set('Access-Control-Allow-Headers', 'Content-Type, x-admin-key');
+  }
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
+
 // API routes
 app.use('/api/contact', contactRoutes);
 
