@@ -51,10 +51,11 @@
   </footer>
 
   <script src="js/main.js?v=202612052212"></script>
-  <script src="js/blog.js?v=202612071200"></script>
+  <script src="js/blog.js?v=202612071300"></script>
   <script>
     (() => {
-      const slug = new URLSearchParams(location.search).get('i');
+      const raw = new URLSearchParams(location.search).get('i');
+      const slug = raw === 'guitar' ? 'harmonica' : raw; // Guitar is now part of Harmonica & Guitar
       const interest = interestBySlug(slug);
       const status = document.getElementById('status');
       if (!interest) {

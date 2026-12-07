@@ -8,8 +8,7 @@ const INTERESTS = [
   { slug: 'nature', icon: '🌿', name: 'Exploring Nature', blurb: 'Discovering new places and the outdoors of North-East India.' },
   { slug: 'trekking', icon: '⛰️', name: 'Trekking', blurb: 'Hiking trails and reaching new viewpoints.' },
   { slug: 'travel', icon: '🎥', name: 'Travel & Vlogging', blurb: 'Documenting trips and two-wheeler journeys.' },
-  { slug: 'harmonica', icon: '🎵', name: 'Harmonica', blurb: 'Learning tunes and practising on the harmonica.' },
-  { slug: 'guitar', icon: '🎸', name: 'Guitar', blurb: 'Learning new songs and practising regularly.' },
+  { slug: 'harmonica', icon: '🎵', name: 'Harmonica & Guitar', blurb: 'Learning tunes on the harmonica and new songs on the guitar.' },
   { slug: 'reading', icon: '📚', name: 'Reading Novels', blurb: 'Getting lost in a good story now and then.' },
   { slug: 'horror', icon: '👻', name: 'Horror Movies', blurb: 'Watching horror films and sharing what I thought.' },
 ];
