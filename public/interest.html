@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Blog posts by Kwrwmsat Basumatary about his interests.">
+  <title>Interests | Kwrwmsat Basumatary</title>
+  <link rel="icon" href="images/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=202612071200">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">Kwrwm<span>.</span></a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links">
+        <a href="index.html#about">About</a>
+        <a href="index.html#experience">Projects</a>
+        <a href="index.html#education">Education</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="hobbies.html" class="active">Interests</a>
+        <a href="contact.html" class="btn btn-sm">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section section-alt">
+    <div class="container blog-container">
+      <a class="back-link" href="hobbies.html">← All interests</a>
+      <header class="interest-head">
+        <span class="hobby-icon" id="interestIcon"></span>
+        <h1 class="section-title" id="interestName">Interests</h1>
+        <p class="lead" id="interestBlurb"></p>
+      </header>
+
+      <p class="blog-status" id="status">Loading posts…</p>
+      <div class="post-list" id="posts"></div>
+      <div class="load-more"><button class="btn btn-outline" id="loadMore" hidden>Load older posts</button></div>
+
+      <nav class="interest-nav" id="otherInterests" aria-label="Other interests"></nav>
+    </div>
+  </main>
+
+  <footer class="bottom-container">
+    <a class="footer-link" href="https://github.com/Kwrwm-Xyz" target="_blank" rel="noopener">GitHub</a>
+    <a class="footer-link" href="mailto:kwrwmsatbasumatary9@gmail.com">Email</a>
+    <p class="copyright">© <span id="year"></span> Kwrwmsat Basumatary. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js?v=202612052212"></script>
+  <script src="js/blog.js?v=202612071200"></script>
+  <script>
+    (() => {
+      const slug = new URLSearchParams(location.search).get('i');
+      const interest = interestBySlug(slug);
+      const status = document.getElementById('status');
+      if (!interest) {
+        location.replace('hobbies.html');
+        return;
+      }
+
+      document.title = `${interest.name} | Kwrwmsat Basumatary`;
+      document.getElementById('interestIcon').textContent = interest.icon;
+      document.getElementById('interestName').textContent = interest.name;
+      document.getElementById('interestBlurb').textContent = interest.blurb;
+      document.getElementById('otherInterests').innerHTML = INTERESTS.filter((i) => i.slug !== slug)
+        .map((i) => `<a class="chip" href="interest.html?i=${i.slug}">${i.icon} ${escapeHtml(i.name)}</a>`)
+        .join('');
+
+      const list = document.getElementById('posts');
+      const more = document.getElementById('loadMore');
+      let oldest = null;
+
+      const load = async () => {
+        more.disabled = true;
+        const stopNotice = wakeNotice(status);
+        try {
+          const query = `/posts?topic=${slug}&limit=10${oldest ? `&before=${encodeURIComponent(oldest)}` : ''}`;
+          const { posts, hasMore } = await api(query);
+          list.insertAdjacentHTML('beforeend', posts.map((p) => renderPostCard(p)).join(''));
+          if (posts.length) oldest = posts[posts.length - 1].createdAt;
+          more.hidden = !hasMore;
+          status.textContent = list.children.length ? '' : 'No posts here yet. Check back soon!';
+        } catch {
+          status.textContent = 'Posts could not be loaded right now. Please try again later.';
+        } finally {
+          stopNotice();
+          more.disabled = false;
+        }
+      };
+      more.addEventListener('click', load);
+      load();
+    })();
+  </script>
+</body>
+</html>

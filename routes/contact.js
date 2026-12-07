@@ -1,6 +1,7 @@
 const express = require('express');
 const Message = require('../models/Message');
 const { sendContactEmail } = require('../config/mailer');
+const { requireAdmin } = require('../config/auth');
 
 const router = express.Router();
 
@@ -32,10 +33,7 @@ router.post('/', async (req, res) => {
 });
 
 // GET /api/contact – list received messages (protected by ADMIN_KEY from .env)
-router.get('/', async (req, res) => {
-  if (!process.env.ADMIN_KEY || req.get('x-admin-key') !== process.env.ADMIN_KEY) {
-    return res.status(401).json({ success: false, error: 'Unauthorized' });
-  }
+router.get('/', requireAdmin, async (req, res) => {
   const messages = await Message.find().sort({ createdAt: -1 }).limit(100);
   res.json({ success: true, count: messages.length, messages });
 });

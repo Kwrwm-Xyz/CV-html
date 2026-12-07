@@ -33,3 +33,14 @@ services:
         value: kwrwmxyz@gmail.com
       - key: CORS_ORIGINS
         value: https://kwrwm-xyz.github.io,http://localhost:5000
+      # Cloudflare R2 bucket for blog photos and videos (set in the dashboard)
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET
+        value: kwrwm-blog
+      - key: R2_PUBLIC_URL
+        sync: false

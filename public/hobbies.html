@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Interests and hobbies of Kwrwmsat Basumatary.">
+  <meta name="description" content="Interests and hobbies of Kwrwmsat Basumatary, with a blog for each one.">
   <title>Interests | Kwrwmsat Basumatary</title>
   <link rel="icon" href="images/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=202612052212">
+  <link rel="stylesheet" href="css/style.css?v=202612071200">
 </head>
 <body>
   <header class="navbar">
@@ -30,13 +30,22 @@
   <main class="section section-alt">
     <div class="container">
       <h1 class="section-title">Interests &amp; Hobbies</h1>
-      <p class="lead">Outside of coding, these are the things that keep me curious and energised.</p>
-      <div class="grid grid-3">
-        <div class="card hobby"><span class="hobby-icon">🌿</span><h3>Exploring Nature</h3><p>Discovering new places and the outdoors of North-East India.</p></div>
-        <div class="card hobby"><span class="hobby-icon">⛰️</span><h3>Trekking</h3><p>Hiking trails and reaching new viewpoints.</p></div>
-        <div class="card hobby"><span class="hobby-icon">🎨</span><h3>Painting</h3><p>A creative break from screens, now and then.</p></div>
-        <div class="card hobby"><span class="hobby-icon">🎥</span><h3>Travel &amp; Vlogging</h3><p>Documenting trips and two-wheeler journeys.</p></div>
+      <p class="lead">Outside of coding, these are the things that keep me curious and energised. Pick one to read my posts about it.</p>
+      <div class="grid grid-3" id="interestGrid">
+        <a class="card hobby" href="interest.html?i=nature"><span class="hobby-icon">🌿</span><h3>Exploring Nature</h3><p>Discovering new places and the outdoors of North-East India.</p><span class="post-count" data-topic="nature"></span></a>
+        <a class="card hobby" href="interest.html?i=trekking"><span class="hobby-icon">⛰️</span><h3>Trekking</h3><p>Hiking trails and reaching new viewpoints.</p><span class="post-count" data-topic="trekking"></span></a>
+        <a class="card hobby" href="interest.html?i=travel"><span class="hobby-icon">🎥</span><h3>Travel &amp; Vlogging</h3><p>Documenting trips and two-wheeler journeys.</p><span class="post-count" data-topic="travel"></span></a>
+        <a class="card hobby" href="interest.html?i=harmonica"><span class="hobby-icon">🎵</span><h3>Harmonica</h3><p>Learning tunes and practising on the harmonica.</p><span class="post-count" data-topic="harmonica"></span></a>
+        <a class="card hobby" href="interest.html?i=guitar"><span class="hobby-icon">🎸</span><h3>Guitar</h3><p>Learning new songs and practising regularly.</p><span class="post-count" data-topic="guitar"></span></a>
+        <a class="card hobby" href="interest.html?i=reading"><span class="hobby-icon">📚</span><h3>Reading Novels</h3><p>Getting lost in a good story now and then.</p><span class="post-count" data-topic="reading"></span></a>
+        <a class="card hobby" href="interest.html?i=horror"><span class="hobby-icon">👻</span><h3>Horror Movies</h3><p>Watching horror films and sharing what I thought.</p><span class="post-count" data-topic="horror"></span></a>
       </div>
+
+      <section class="latest">
+        <h2 class="section-title">Latest Posts</h2>
+        <p class="blog-status" id="latestStatus">Loading posts…</p>
+        <div class="post-list" id="latestPosts"></div>
+      </section>
     </div>
   </main>
 
@@ -47,5 +56,26 @@
   </footer>
 
   <script src="js/main.js?v=202612052212"></script>
+  <script src="js/blog.js?v=202612071200"></script>
+  <script>
+    // Post counts on each card, and the newest posts from every interest
+    (async () => {
+      const status = document.getElementById('latestStatus');
+      const stopNotice = wakeNotice(status);
+      try {
+        const [{ counts }, { posts }] = await Promise.all([api('/posts/counts'), api('/posts?limit=6')]);
+        document.querySelectorAll('.post-count').forEach((el) => {
+          const n = counts[el.dataset.topic] || 0;
+          el.textContent = n ? `${n} post${n > 1 ? 's' : ''} →` : 'Read →';
+        });
+        document.getElementById('latestPosts').innerHTML = posts.map((p) => renderPostCard(p, { showTopic: true })).join('');
+        status.textContent = posts.length ? '' : 'No posts yet. Check back soon!';
+      } catch {
+        status.textContent = 'Posts could not be loaded right now. Please try again later.';
+      } finally {
+        stopNotice();
+      }
+    })();
+  </script>
 </body>
 </html>

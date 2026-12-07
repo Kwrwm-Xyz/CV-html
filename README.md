@@ -61,3 +61,28 @@ GitHub Pages only serves the static site, so the contact form calls the API host
 2. On [Render](https://render.com), choose **New > Blueprint** and select this repository; `render.yaml` sets everything up.
 3. Enter the secret values `MONGODB_URI` and `SMTP_PASS` when Render asks for them.
 4. If the service URL is not `https://kwrwm-cv.onrender.com`, update `data-api` in `public/contact.html`.
+
+## Interest blogs
+
+Each interest on the Interests page (`hobbies.html`) has its own blog page (`interest.html?i=<slug>`),
+and each post has its own page (`post.html?id=<id>`). Posts are stored in MongoDB.
+
+To write a post, open `write.html` (it is not linked from the menu), unlock it with your `ADMIN_KEY`,
+pick an interest, write, add photos/videos or YouTube links, and press Publish. You can also edit and delete posts there.
+
+Photos and videos are uploaded straight from the browser to a **Cloudflare R2** bucket: the API only hands out
+a short-lived upload link (`POST /api/posts/upload-url`). Photos are resized in the browser first.
+Set the `R2_*` values in `.env` / Render to turn uploads on. The bucket needs a CORS rule that allows
+`PUT` from `https://kwrwm-xyz.github.io` and `http://localhost:5000` with the `Content-Type` header.
+
+| Method | Endpoint                 | Description                                   |
+|--------|--------------------------|-----------------------------------------------|
+| GET    | `/api/posts`             | List posts (`?topic=`, `?before=`, `?limit=`) |
+| GET    | `/api/posts/counts`      | Number of posts per interest                  |
+| GET    | `/api/posts/:id`         | One post                                      |
+| POST   | `/api/posts`             | Publish (admin)                               |
+| PUT    | `/api/posts/:id`         | Edit (admin)                                  |
+| DELETE | `/api/posts/:id`         | Delete with its photos/videos (admin)         |
+| POST   | `/api/posts/upload-url`  | Upload link for a photo/video (admin)         |
+
+The interest list lives in `config/interests.js` (server) and `public/js/blog.js` (website); keep the slugs the same.

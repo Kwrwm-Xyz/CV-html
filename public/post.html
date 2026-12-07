@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A blog post by Kwrwmsat Basumatary.">
+  <title>Post | Kwrwmsat Basumatary</title>
+  <link rel="icon" href="images/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=202612071200">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">Kwrwm<span>.</span></a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links">
+        <a href="index.html#about">About</a>
+        <a href="index.html#experience">Projects</a>
+        <a href="index.html#education">Education</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="hobbies.html" class="active">Interests</a>
+        <a href="contact.html" class="btn btn-sm">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section section-alt">
+    <div class="container blog-container">
+      <a class="back-link" id="backLink" href="hobbies.html">← All interests</a>
+      <p class="blog-status" id="status">Loading post…</p>
+      <article class="card post-full" id="post" hidden>
+        <p class="post-meta" id="postMeta"></p>
+        <h1 id="postTitle"></h1>
+        <div class="post-body" id="postBody"></div>
+        <div class="media-grid" id="postMedia"></div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="bottom-container">
+    <a class="footer-link" href="https://github.com/Kwrwm-Xyz" target="_blank" rel="noopener">GitHub</a>
+    <a class="footer-link" href="mailto:kwrwmsatbasumatary9@gmail.com">Email</a>
+    <p class="copyright">© <span id="year"></span> Kwrwmsat Basumatary. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js?v=202612052212"></script>
+  <script src="js/blog.js?v=202612071200"></script>
+  <script>
+    (async () => {
+      const id = new URLSearchParams(location.search).get('id');
+      const status = document.getElementById('status');
+      if (!id) {
+        location.replace('hobbies.html');
+        return;
+      }
+      const stopNotice = wakeNotice(status);
+      try {
+        const { post } = await api(`/posts/${encodeURIComponent(id)}`);
+        const interest = interestBySlug(post.topic);
+        document.title = `${post.title} | Kwrwmsat Basumatary`;
+        if (interest) {
+          const back = document.getElementById('backLink');
+          back.href = `interest.html?i=${interest.slug}`;
+          back.textContent = `← ${interest.name}`;
+        }
+        document.getElementById('postMeta').innerHTML =
+          `${interest ? `<a class="chip" href="interest.html?i=${interest.slug}">${interest.icon} ${escapeHtml(interest.name)}</a>` : ''}
+           <time datetime="${post.createdAt}">${formatDate(post.createdAt)}</time>`;
+        document.getElementById('postTitle').textContent = post.title;
+        document.getElementById('postBody').innerHTML = renderBody(post.body);
+        document.getElementById('postMedia').innerHTML = (post.media || []).map(renderMedia).join('');
+        document.getElementById('post').hidden = false;
+        status.textContent = '';
+      } catch (err) {
+        status.textContent = err.status === 404 ? 'This post does not exist or was deleted.' : 'The post could not be loaded right now. Please try again later.';
+      } finally {
+        stopNotice();
+      }
+    })();
+  </script>
+</body>
+</html>

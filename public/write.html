@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Write a post | Kwrwmsat Basumatary</title>
+  <link rel="icon" href="images/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=202612071200">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">Kwrwm<span>.</span></a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links">
+        <a href="hobbies.html">Interests</a>
+        <a href="#" id="logout" hidden>Log out</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section section-alt">
+    <div class="container blog-container">
+      <h1 class="section-title">Write a Post</h1>
+
+      <!-- Step 1: unlock with the admin key -->
+      <form class="card editor" id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="adminKey">Admin key</label>
+          <input type="password" id="adminKey" autocomplete="current-password" required>
+          <span class="hint">The ADMIN_KEY you set on Render.</span>
+        </div>
+        <label class="check"><input type="checkbox" id="remember" checked> Remember me on this device</label>
+        <button class="btn" type="submit">Unlock</button>
+        <p class="form-status" id="loginStatus"></p>
+      </form>
+
+      <!-- Step 2: write or edit a post -->
+      <div id="editorArea" hidden>
+        <form class="card editor" id="postForm" novalidate>
+          <h2 id="formTitle">New post</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="topic">Interest</label>
+              <select id="topic" required></select>
+            </div>
+            <div class="form-group">
+              <label for="title">Title</label>
+              <input type="text" id="title" maxlength="150" required placeholder="e.g. Sunrise trek to the hilltop">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="body">Post</label>
+            <textarea id="body" maxlength="20000" required placeholder="Write about your day… Leave an empty line between paragraphs."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Photos &amp; videos</label>
+            <div class="media-tools">
+              <label class="btn btn-outline btn-sm" id="pickLabel">
+                + Add photos / videos
+                <input type="file" id="files" accept="image/*,video/mp4,video/webm,video/quicktime" multiple hidden>
+              </label>
+              <span class="hint" id="uploadHint"></span>
+            </div>
+            <div class="media-tools">
+              <input type="url" id="youtube" placeholder="Or paste a YouTube link">
+              <button class="btn btn-outline btn-sm" type="button" id="addYoutube">Add video link</button>
+            </div>
+            <ul class="media-previews" id="mediaList"></ul>
+          </div>
+
+          <div class="editor-actions">
+            <button class="btn btn-gold" type="submit" id="publishBtn">Publish</button>
+            <button class="btn btn-outline" type="button" id="cancelEdit" hidden>Cancel editing</button>
+          </div>
+          <p class="form-status" id="postStatus"></p>
+        </form>
+
+        <section class="card editor">
+          <h2>My posts</h2>
+          <ul class="my-posts" id="myPosts"></ul>
+          <div class="load-more"><button class="btn btn-outline btn-sm" id="moreMine" hidden>Show older posts</button></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js?v=202612052212"></script>
+  <script src="js/blog.js?v=202612071200"></script>
+  <script src="js/write.js?v=202612071200"></script>
+</body>
+</html>
