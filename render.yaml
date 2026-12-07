@@ -34,5 +34,9 @@ services:
       - key: CORS_ORIGINS
         value: https://kwrwm-xyz.github.io,http://localhost:5000
       # Cloudinary account for blog photos and videos (set in the dashboard)
-      - key: CLOUDINARY_URL
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
         sync: false

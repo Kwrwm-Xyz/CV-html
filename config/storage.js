@@ -2,8 +2,9 @@ const crypto = require('crypto');
 
 // Photos and videos for blog posts are stored on Cloudinary (free plan, no card needed).
 // The server never handles the file itself: it signs an upload request, and the browser
-// sends the file straight to Cloudinary. Set CLOUDINARY_URL from the Cloudinary dashboard:
-//   cloudinary://<api_key>:<api_secret>@<cloud_name>
+// sends the file straight to Cloudinary. From the Cloudinary dashboard (Settings > API Keys), set either
+//   CLOUDINARY_URL=cloudinary://<api_key>:<api_secret>@<cloud_name>
+// or the three values separately: CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET
 const FOLDER = 'kwrwm-blog';
 
 const parseUrl = (value) => {
@@ -15,7 +16,11 @@ const parseUrl = (value) => {
     return null;
   }
 };
-const cfg = parseUrl(process.env.CLOUDINARY_URL || '');
+const { CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET } = process.env;
+const cfg =
+  CLOUDINARY_CLOUD_NAME && CLOUDINARY_API_KEY && CLOUDINARY_API_SECRET
+    ? { cloud: CLOUDINARY_CLOUD_NAME.trim(), key: CLOUDINARY_API_KEY.trim(), secret: CLOUDINARY_API_SECRET.trim() }
+    : parseUrl((process.env.CLOUDINARY_URL || '').trim());
 const enabled = Boolean(cfg && cfg.cloud && cfg.key && cfg.secret);
 const deliveryBase = enabled ? `https://res.cloudinary.com/${cfg.cloud}/` : null;
 

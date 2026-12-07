@@ -72,7 +72,7 @@ pick an interest, write, add photos/videos or YouTube links, and press Publish. 
 
 Photos and videos are uploaded straight from the browser to **Cloudinary** (free plan): the API only signs
 the upload (`POST /api/posts/upload-url`). Photos are resized in the browser first and served in the best
-format for each browser. Set `CLOUDINARY_URL` in `.env` / Render to turn uploads on. Free plan limits:
+format for each browser. Set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET` (or one `CLOUDINARY_URL`) in `.env` / Render to turn uploads on. Free plan limits:
 10 MB per photo, 100 MB per video.
 
 | Method | Endpoint                 | Description                                   |
