@@ -21,6 +21,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; } /* keep hidden buttons hidden even with .btn's display */
 html { scroll-behavior: smooth; }
 body {
   font-family: var(--sans);
