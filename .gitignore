@@ -1,3 +1,9 @@
 node_modules/
 .env
 video-kit/
+
+# Android build output
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties

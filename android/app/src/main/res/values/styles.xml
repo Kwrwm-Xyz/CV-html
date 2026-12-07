@@ -1,0 +1,13 @@
+<resources>
+    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">#0F2942</item>
+        <item name="colorPrimaryDark">#0F2942</item>
+        <item name="colorAccent">#C99A2E</item>
+        <item name="android:statusBarColor">#0F2942</item>
+        <item name="android:navigationBarColor">#0F2942</item>
+        <item name="android:windowBackground">@color/bg</item>
+    </style>
+    <color name="bg">#F6F9FC</color>
+    <color name="navy">#0F2942</color>
+    <color name="gold">#C99A2E</color>
+</resources>
