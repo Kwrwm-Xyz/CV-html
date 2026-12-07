@@ -70,10 +70,10 @@ and each post has its own page (`post.html?id=<id>`). Posts are stored in MongoD
 To write a post, open `write.html` (it is not linked from the menu), unlock it with your `ADMIN_KEY`,
 pick an interest, write, add photos/videos or YouTube links, and press Publish. You can also edit and delete posts there.
 
-Photos and videos are uploaded straight from the browser to a **Cloudflare R2** bucket: the API only hands out
-a short-lived upload link (`POST /api/posts/upload-url`). Photos are resized in the browser first.
-Set the `R2_*` values in `.env` / Render to turn uploads on. The bucket needs a CORS rule that allows
-`PUT` from `https://kwrwm-xyz.github.io` and `http://localhost:5000` with the `Content-Type` header.
+Photos and videos are uploaded straight from the browser to **Cloudinary** (free plan): the API only signs
+the upload (`POST /api/posts/upload-url`). Photos are resized in the browser first and served in the best
+format for each browser. Set `CLOUDINARY_URL` in `.env` / Render to turn uploads on. Free plan limits:
+10 MB per photo, 100 MB per video.
 
 | Method | Endpoint                 | Description                                   |
 |--------|--------------------------|-----------------------------------------------|
@@ -83,6 +83,6 @@ Set the `R2_*` values in `.env` / Render to turn uploads on. The bucket needs a 
 | POST   | `/api/posts`             | Publish (admin)                               |
 | PUT    | `/api/posts/:id`         | Edit (admin)                                  |
 | DELETE | `/api/posts/:id`         | Delete with its photos/videos (admin)         |
-| POST   | `/api/posts/upload-url`  | Upload link for a photo/video (admin)         |
+| POST   | `/api/posts/upload-url`  | Signed upload for a photo/video (admin)       |
 
 The interest list lives in `config/interests.js` (server) and `public/js/blog.js` (website); keep the slugs the same.

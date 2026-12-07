@@ -53,11 +53,17 @@ const youtubeId = (url) => {
   return m ? m[1] : null;
 };
 
+// Cloudinary photos: ask for a size that fits and the lightest format the browser supports
+const imageUrl = (url, width) =>
+  /^https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\//.test(url)
+    ? url.replace('/image/upload/', `/image/upload/f_auto,q_auto,c_limit,w_${width}/`)
+    : url;
+
 // HTML for one photo / video / YouTube item of a post
 const renderMedia = (m) => {
   const url = escapeHtml(m.url);
   if (m.kind === 'image') {
-    return `<a class="media-item" href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="" loading="lazy"></a>`;
+    return `<a class="media-item" href="${url}" target="_blank" rel="noopener"><img src="${escapeHtml(imageUrl(m.url, 900))}" alt="" loading="lazy"></a>`;
   }
   if (m.kind === 'video') {
     return `<div class="media-item media-wide"><video src="${url}" controls preload="metadata" playsinline></video></div>`;
@@ -77,7 +83,7 @@ const renderPostCard = (p, { showTopic = false } = {}) => {
     .join(' · ');
   return `
     <article class="card post-card">
-      ${p.cover ? `<a href="post.html?id=${p.id}" class="post-cover"><img src="${escapeHtml(p.cover)}" alt="" loading="lazy"></a>` : ''}
+      ${p.cover ? `<a href="post.html?id=${p.id}" class="post-cover"><img src="${escapeHtml(imageUrl(p.cover, 600))}" alt="" loading="lazy"></a>` : ''}
       <div class="post-card-body">
         <p class="post-meta">
           ${showTopic && interest ? `<span class="chip">${interest.icon} ${escapeHtml(interest.name)}</span>` : ''}

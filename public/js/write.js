@@ -1,5 +1,5 @@
 // Write page: unlock with the admin key, then publish, edit and delete blog posts.
-// Photos and videos go straight from the browser to Cloudflare R2 using a short-lived upload link from the API.
+// Photos and videos go straight from the browser to Cloudinary, using an upload signature from the API.
 const KEY_NAME = 'kwrwm-admin-key';
 let adminKey = localStorage.getItem(KEY_NAME) || sessionStorage.getItem(KEY_NAME) || '';
 let uploadsOn = false;
@@ -30,8 +30,8 @@ const unlock = async (key, remember) => {
   $('editorArea').hidden = false;
   $('logout').hidden = false;
   $('uploadHint').textContent = uploadsOn
-    ? 'Photos are resized before upload. Videos up to 300 MB.'
-    : 'Uploads are off until Cloudflare R2 is set up. You can still add YouTube links.';
+    ? 'Photos are resized before upload. Videos up to 100 MB (longer ones: use a YouTube link).'
+    : 'Uploads are off until Cloudinary is set up. You can still add YouTube links.';
   $('pickLabel').classList.toggle('disabled', !uploadsOn);
   $('files').disabled = !uploadsOn;
   loadMine(true);
@@ -95,15 +95,23 @@ const resizeImage = (file, max = 1920) =>
     img.src = URL.createObjectURL(file);
   });
 
-const putWithProgress = (url, blob, onProgress) =>
+// Sends the file to Cloudinary with the signed fields; resolves with Cloudinary's reply
+const postWithProgress = (url, fields, blob, filename, onProgress) =>
   new Promise((resolve, reject) => {
+    const form = new FormData();
+    Object.entries(fields).forEach(([k, v]) => form.append(k, v));
+    form.append('file', blob, filename);
     const xhr = new XMLHttpRequest();
-    xhr.open('PUT', url);
-    xhr.setRequestHeader('Content-Type', blob.type);
+    xhr.open('POST', url);
+    xhr.responseType = 'json';
     xhr.upload.onprogress = (e) => e.lengthComputable && onProgress(Math.round((e.loaded / e.total) * 100));
-    xhr.onload = () => (xhr.status < 300 ? resolve() : reject(new Error(`Upload failed (${xhr.status})`)));
-    xhr.onerror = () => reject(new Error('Upload failed. Check the Cloudflare bucket CORS settings.'));
-    xhr.send(blob);
+    xhr.onload = () => {
+      const reply = xhr.response || {};
+      if (xhr.status < 300 && reply.secure_url) resolve(reply);
+      else reject(new Error((reply.error && reply.error.message) || `Upload failed (${xhr.status})`));
+    };
+    xhr.onerror = () => reject(new Error('Upload failed. Check your internet connection and try again.'));
+    xhr.send(form);
   });
 
 const uploadFile = async (file) => {
@@ -113,15 +121,15 @@ const uploadFile = async (file) => {
   try {
     const blob = item.kind === 'image' ? await resizeImage(file) : file;
     const type = blob.type || file.type;
-    const { uploadUrl, publicUrl, kind } = await adminApi('/posts/upload-url', {
+    const { uploadUrl, fields, kind } = await adminApi('/posts/upload-url', {
       method: 'POST',
       body: JSON.stringify({ contentType: type, size: blob.size }),
     });
-    await putWithProgress(uploadUrl, blob, (p) => {
+    const reply = await postWithProgress(uploadUrl, fields, blob, file.name, (p) => {
       item.progress = p;
       renderMediaList();
     });
-    Object.assign(item, { kind, url: publicUrl, uploading: false });
+    Object.assign(item, { kind, url: reply.secure_url, uploading: false });
   } catch (err) {
     media.splice(media.indexOf(item), 1);
     setStatus($('postStatus'), `${file.name}: ${err.message}`, 'error');

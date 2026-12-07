@@ -1,69 +1,80 @@
 const crypto = require('crypto');
-const { S3Client, PutObjectCommand, DeleteObjectsCommand } = require('@aws-sdk/client-s3');
-const { getSignedUrl } = require('@aws-sdk/s3-request-presigner');
 
-// Photos and videos for blog posts live in a Cloudflare R2 bucket.
-// The server never handles the file itself: it hands the browser a short-lived upload link,
-// and the browser sends the file straight to Cloudflare.
-const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET } = process.env;
-const R2_PUBLIC_URL = (process.env.R2_PUBLIC_URL || '').replace(/\/+$/, '');
+// Photos and videos for blog posts are stored on Cloudinary (free plan, no card needed).
+// The server never handles the file itself: it signs an upload request, and the browser
+// sends the file straight to Cloudinary. Set CLOUDINARY_URL from the Cloudinary dashboard:
+//   cloudinary://<api_key>:<api_secret>@<cloud_name>
+const FOLDER = 'kwrwm-blog';
 
-const enabled = Boolean(R2_ACCOUNT_ID && R2_ACCESS_KEY_ID && R2_SECRET_ACCESS_KEY && R2_BUCKET && R2_PUBLIC_URL);
-
-const client = enabled
-  ? new S3Client({
-      region: 'auto',
-      endpoint: `https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
-      credentials: { accessKeyId: R2_ACCESS_KEY_ID, secretAccessKey: R2_SECRET_ACCESS_KEY },
-    })
-  : null;
-
-const TYPES = {
-  'image/jpeg': 'jpg',
-  'image/png': 'png',
-  'image/webp': 'webp',
-  'image/gif': 'gif',
-  'video/mp4': 'mp4',
-  'video/webm': 'webm',
-  'video/quicktime': 'mov',
+const parseUrl = (value) => {
+  try {
+    const u = new URL(value);
+    if (u.protocol !== 'cloudinary:') return null;
+    return { cloud: u.hostname, key: decodeURIComponent(u.username), secret: decodeURIComponent(u.password) };
+  } catch {
+    return null;
+  }
 };
-const MAX_IMAGE = 10 * 1024 * 1024; // 10 MB
-const MAX_VIDEO = 300 * 1024 * 1024; // 300 MB
+const cfg = parseUrl(process.env.CLOUDINARY_URL || '');
+const enabled = Boolean(cfg && cfg.cloud && cfg.key && cfg.secret);
+const deliveryBase = enabled ? `https://res.cloudinary.com/${cfg.cloud}/` : null;
 
-// Returns { uploadUrl, publicUrl, kind } or throws an Error with a user-friendly message
+// Cloudinary signature: sorted "key=value" pairs joined with &, then the API secret, SHA-1
+const sign = (params) =>
+  crypto
+    .createHash('sha1')
+    .update(
+      Object.keys(params)
+        .sort()
+        .map((k) => `${k}=${params[k]}`)
+        .join('&') + cfg.secret
+    )
+    .digest('hex');
+
+const TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'video/mp4', 'video/webm', 'video/quicktime'];
+const MAX_IMAGE = 10 * 1024 * 1024; // Cloudinary free plan: 10 MB per photo
+const MAX_VIDEO = 100 * 1024 * 1024; // ...and 100 MB per video
+
+const fail = (message, status) => Object.assign(new Error(message), { status });
+
+// Returns { uploadUrl, fields, kind }: the browser POSTs the file with these fields to uploadUrl
 const createUpload = async ({ contentType, size }) => {
-  if (!enabled) throw Object.assign(new Error('Photo and video uploads are not set up yet (Cloudflare R2).'), { status: 503 });
-  const ext = TYPES[contentType];
-  if (!ext) throw Object.assign(new Error('Only JPG, PNG, WebP, GIF, MP4, WebM and MOV files can be uploaded.'), { status: 400 });
+  if (!enabled) throw fail('Photo and video uploads are not set up yet (Cloudinary).', 503);
+  if (!TYPES.includes(contentType)) throw fail('Only JPG, PNG, WebP, GIF, MP4, WebM and MOV files can be uploaded.', 400);
   const kind = contentType.startsWith('video/') ? 'video' : 'image';
   const max = kind === 'video' ? MAX_VIDEO : MAX_IMAGE;
   if (!Number.isFinite(size) || size <= 0 || size > max) {
-    throw Object.assign(new Error(`That file is too big (max ${max / 1024 / 1024} MB for a ${kind}).`), { status: 400 });
+    throw fail(`That file is too big (max ${max / 1024 / 1024} MB for a ${kind}).`, 400);
   }
-
-  const month = new Date().toISOString().slice(0, 7); // e.g. 2026-12
-  const key = `blog/${month}/${crypto.randomUUID()}.${ext}`;
-  const command = new PutObjectCommand({
-    Bucket: R2_BUCKET,
-    Key: key,
-    ContentType: contentType,
-    ContentLength: size,
-    CacheControl: 'public, max-age=31536000, immutable',
-  });
-  const uploadUrl = await getSignedUrl(client, command, { expiresIn: 600 });
-  return { uploadUrl, publicUrl: `${R2_PUBLIC_URL}/${key}`, kind };
+  const params = { folder: FOLDER, timestamp: Math.floor(Date.now() / 1000) };
+  return {
+    uploadUrl: `https://api.cloudinary.com/v1_1/${cfg.cloud}/${kind}/upload`,
+    fields: { ...params, api_key: cfg.key, signature: sign(params) },
+    kind,
+  };
 };
 
-// Deletes files we stored in R2 (other links, e.g. YouTube, are ignored)
+const isOwnFile = (url) => enabled && typeof url === 'string' && url.startsWith(deliveryBase);
+
+// Deletes files we stored on Cloudinary (other links, e.g. YouTube, are ignored)
 const deleteFiles = async (urls = []) => {
-  if (!enabled) return;
-  const keys = urls
-    .filter((u) => typeof u === 'string' && u.startsWith(`${R2_PUBLIC_URL}/`))
-    .map((u) => ({ Key: u.slice(R2_PUBLIC_URL.length + 1) }));
-  if (!keys.length) return;
-  await client.send(new DeleteObjectsCommand({ Bucket: R2_BUCKET, Delete: { Objects: keys } }));
+  const jobs = urls.filter(isOwnFile).map(async (url) => {
+    // e.g. https://res.cloudinary.com/<cloud>/image/upload/v1712345678/kwrwm-blog/abc123.jpg
+    const m = url.slice(deliveryBase.length).match(/^(image|video)\/upload\/(?:v\d+\/)?(.+)\.\w+$/);
+    if (!m) return;
+    const [, resourceType, publicId] = m;
+    const params = { public_id: publicId, timestamp: Math.floor(Date.now() / 1000) };
+    const body = new URLSearchParams({ ...params, api_key: cfg.key, signature: sign(params) });
+    const res = await fetch(`https://api.cloudinary.com/v1_1/${cfg.cloud}/${resourceType}/destroy`, {
+      method: 'POST',
+      body,
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!res.ok) throw new Error(`Cloudinary delete ${res.status}: ${await res.text()}`);
+  });
+  const results = await Promise.allSettled(jobs);
+  const failed = results.find((r) => r.status === 'rejected');
+  if (failed) throw failed.reason;
 };
-
-const isOwnFile = (url) => enabled && typeof url === 'string' && url.startsWith(`${R2_PUBLIC_URL}/`);
 
 module.exports = { uploadsEnabled: enabled, createUpload, deleteFiles, isOwnFile };

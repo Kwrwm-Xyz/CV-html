@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 const TOPICS = require('../config/interests');
 
 // A blog post on one of the interest pages.
-// media holds photos and videos (stored in Cloudflare R2) and YouTube links, in display order.
+// media holds photos and videos (stored on Cloudinary) and YouTube links, in display order.
 const mediaSchema = new mongoose.Schema(
   {
     kind: { type: String, enum: ['image', 'video', 'youtube'], required: true },

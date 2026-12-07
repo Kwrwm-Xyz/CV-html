@@ -50,8 +50,8 @@ connectDB().then(() => {
   verifyMailer();
   console.log(
     uploadsEnabled
-      ? 'Cloudflare R2 ready: blog photo/video uploads are on'
-      : 'Cloudflare R2 not set up: blog posts work, photo/video uploads are off'
+      ? 'Cloudinary ready: blog photo/video uploads are on'
+      : 'Cloudinary not set up: blog posts work, photo/video uploads are off'
   );
   app.listen(PORT, () => console.log(`Server running at http://localhost:${PORT}`));
 });

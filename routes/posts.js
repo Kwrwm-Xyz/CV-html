@@ -91,7 +91,7 @@ router.get('/check-key', requireAdmin, (req, res) => {
   res.json({ success: true, uploads: uploadsEnabled });
 });
 
-// POST /api/posts/upload-url – a short-lived link the browser uses to send a photo/video to Cloudflare R2
+// POST /api/posts/upload-url – signed fields the browser uses to send a photo/video to Cloudinary
 router.post('/upload-url', requireAdmin, async (req, res) => {
   try {
     const { contentType, size } = req.body || {};
@@ -122,7 +122,7 @@ router.post('/', requireAdmin, async (req, res) => {
   }
 });
 
-// PUT /api/posts/:id – edit a post (photos/videos taken out of it are deleted from R2)
+// PUT /api/posts/:id – edit a post (photos/videos taken out of it are deleted from Cloudinary)
 router.put('/:id', validId, requireAdmin, async (req, res) => {
   try {
     const post = await Post.findById(req.params.id);
@@ -131,7 +131,7 @@ router.put('/:id', validId, requireAdmin, async (req, res) => {
     post.set(cleanInput(req.body));
     await post.save();
     const kept = new Set(post.media.map((m) => m.url));
-    deleteFiles(before.filter((u) => !kept.has(u))).catch((e) => console.error(`R2 delete failed: ${e.message}`));
+    deleteFiles(before.filter((u) => !kept.has(u))).catch((e) => console.error(`Cloudinary delete failed: ${e.message}`));
     res.json({ success: true, id: post._id });
   } catch (err) {
     sendError(res, err);
@@ -143,7 +143,7 @@ router.delete('/:id', validId, requireAdmin, async (req, res) => {
   try {
     const post = await Post.findByIdAndDelete(req.params.id);
     if (!post) return res.status(404).json({ success: false, error: 'Post not found' });
-    deleteFiles(post.media.map((m) => m.url)).catch((e) => console.error(`R2 delete failed: ${e.message}`));
+    deleteFiles(post.media.map((m) => m.url)).catch((e) => console.error(`Cloudinary delete failed: ${e.message}`));
     res.json({ success: true });
   } catch (err) {
     sendError(res, err);
