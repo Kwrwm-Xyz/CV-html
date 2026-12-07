@@ -10,7 +10,6 @@ const INTERESTS = [
   { slug: 'travel', icon: '🎥', name: 'Travel & Vlogging', blurb: 'Documenting trips and two-wheeler journeys.' },
   { slug: 'harmonica', icon: '🎵', name: 'Harmonica & Guitar', blurb: 'Learning tunes on the harmonica and new songs on the guitar.' },
   { slug: 'reading', icon: '📚', name: 'Reading Novels', blurb: 'Getting lost in a good story now and then.' },
-  { slug: 'horror', icon: '👻', name: 'Horror Movies', blurb: 'Watching horror films and sharing what I thought.' },
 ];
 const interestBySlug = (slug) => INTERESTS.find((i) => i.slug === slug);
 

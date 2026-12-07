@@ -255,7 +255,11 @@ hr.dots { border: none; height: 1px; width: 120px; background: linear-gradient(9
 .hobby p { color: var(--muted); font-size: 0.9rem; }
 a.hobby { display: block; color: var(--text); }
 @media (min-width: 861px) {
-  #interestGrid > :last-child:nth-child(3n + 1) { grid-column: 2; } /* centre a lone last card */
+  /* 6 narrow columns, each card spans 2: lets a short last row sit in the centre */
+  #interestGrid { grid-template-columns: repeat(6, 1fr); }
+  #interestGrid > * { grid-column: span 2; }
+  #interestGrid > :last-child:nth-child(3n + 1) { grid-column: 3 / span 2; }  /* one card left over */
+  #interestGrid > :nth-last-child(2):nth-child(3n + 1) { grid-column: 2 / span 2; } /* two left over */
 }
 a.hobby:hover h3 { color: var(--blue); }
 .post-count { display: block; margin-top: 0.8rem; font-size: 0.82rem; font-weight: 600; color: var(--gold); min-height: 1.2em; }
