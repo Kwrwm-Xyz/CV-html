@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'xyz.kwrwm.interests'
+    namespace 'xyz.kwrwm.admin'
     compileSdk 34
 
     defaultConfig {
-        applicationId 'xyz.kwrwm.interests'
+        applicationId 'xyz.kwrwm.admin'
         minSdk 24
         targetSdk 34
         versionCode 1

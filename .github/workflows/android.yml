@@ -1,4 +1,4 @@
-# Builds the "Kwrwm Interests" Android app (android/) into an installable APK
+# Builds the "Kwrwm Admin" Android app (android/) into an installable APK
 # and keeps it as a private build file (artifact) on the Actions run for the repo owner to download.
 name: Build Android app
 
@@ -28,9 +28,9 @@ jobs:
         working-directory: android
         run: gradle assembleDebug --no-daemon
       - name: Rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk kwrwm-interests.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk kwrwm-admin.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: kwrwm-interests-apk
+          name: kwrwm-admin-apk
           retention-days: 30
-          path: kwrwm-interests.apk
+          path: kwrwm-admin.apk

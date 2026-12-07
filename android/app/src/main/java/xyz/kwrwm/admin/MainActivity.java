@@ -1,4 +1,4 @@
-package xyz.kwrwm.interests;
+package xyz.kwrwm.admin;
 
 import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
@@ -22,15 +22,15 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 /**
- * Kwrwm Interests: opens the Interests section of the CV website (the blog for each interest)
- * in a full-screen WebView. Pages of the website stay in the app; any other link (YouTube,
+ * Kwrwm Admin: opens the admin write page of the CV website (log in with the admin key, then
+ * publish, edit or delete posts, with photos and videos from the phone) in a full-screen WebView. Pages of the website stay in the app; any other link (YouTube,
  * GitHub, email) opens in the phone's own app or browser.
  */
 public class MainActivity extends AppCompatActivity {
 
     private static final String SITE_HOST = "kwrwm-xyz.github.io";
     private static final String SITE_PATH = "/kwrwm-cv/";
-    private static final String HOME = "https://" + SITE_HOST + SITE_PATH + "hobbies.html";
+    private static final String HOME = "https://" + SITE_HOST + SITE_PATH + "write.html";
     private static final int PICK_FILES = 1;
 
     private WebView web;
@@ -58,7 +58,7 @@ public class MainActivity extends AppCompatActivity {
         s.setMediaPlaybackRequiresUserGesture(true);
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
-        s.setUserAgentString(s.getUserAgentString() + " KwrwmInterestsApp/1.0");
+        s.setUserAgentString(s.getUserAgentString() + " KwrwmAdminApp/1.0");
 
         refresh.setColorSchemeColors(0xFFC99A2E, 0xFF0F2942);
         refresh.setOnRefreshListener(() -> {
