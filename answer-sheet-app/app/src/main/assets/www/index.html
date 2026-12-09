@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#1E2A44">
+<title>Answer Sheet Maker</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <button class="icon-btn" id="btnDocs" aria-label="My sheets">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <button class="doc-title" id="btnRename" aria-label="Rename sheet">
+      <span id="docName">Untitled sheet</span>
+      <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>
+    </button>
+    <button class="pdf-btn" id="btnPdf">
+      <svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
+      PDF
+    </button>
+  </header>
+
+  <!-- Answers tab -->
+  <main class="tab active" id="tabAnswers">
+    <div class="summary" id="summary"></div>
+    <div class="answer-list" id="answerList"></div>
+    <div class="empty" id="emptyState">
+      <div class="empty-art">
+        <div></div><div></div><div></div><div></div><div></div>
+        <div></div><div></div><div></div><div></div><div></div>
+      </div>
+      <h2>No answers yet</h2>
+      <p>Paste all your answers at once, or add them one by one. They are placed into the boxes automatically.</p>
+      <button class="primary" data-action="paste">Paste answers</button>
+      <button class="ghost" data-action="new">Write one answer</button>
+    </div>
+  </main>
+
+  <!-- Preview tab -->
+  <main class="tab" id="tabPreview">
+    <div class="preview-bar">
+      <span id="pageInfo">Page 1 of 1</span>
+      <div class="zoom">
+        <button class="icon-btn small" id="zoomOut" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button class="icon-btn small" id="zoomIn" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+    </div>
+    <p class="hint">Tap any box to edit the answer inside it.</p>
+    <div class="pages-scroll" id="pagesScroll">
+      <div id="pages"></div>
+    </div>
+  </main>
+
+  <!-- Settings tab -->
+  <main class="tab" id="tabSettings">
+    <section class="card">
+      <h3>Boxes on each A4 page</h3>
+      <div class="row">
+        <label>Rows</label>
+        <div class="stepper" data-key="rows" data-min="1" data-max="10" data-step="1"></div>
+      </div>
+      <div class="row">
+        <label>Columns</label>
+        <div class="stepper" data-key="cols" data-min="1" data-max="8" data-step="1"></div>
+      </div>
+      <div class="mini-grid" id="miniGrid"></div>
+    </section>
+
+    <section class="card">
+      <h3>Text</h3>
+      <div class="row">
+        <label>Size <small>(points)</small></label>
+        <div class="stepper" data-key="fontSize" data-min="5" data-max="16" data-step="0.5"></div>
+      </div>
+      <div class="row">
+        <label>Line spacing</label>
+        <div class="stepper" data-key="lineHeight" data-min="1" data-max="1.8" data-step="0.05"></div>
+      </div>
+      <div class="row col">
+        <label>Font</label>
+        <div class="chips" data-key="font">
+          <button data-value="sans">Sans</button>
+          <button data-value="serif">Serif</button>
+          <button data-value="mono">Code</button>
+        </div>
+      </div>
+      <div class="row">
+        <label>Bold text</label>
+        <label class="switch"><input type="checkbox" data-key="bold"><span></span></label>
+      </div>
+      <div class="row">
+        <label>Bold headings <small>(lines starting with #)</small></label>
+        <label class="switch"><input type="checkbox" data-key="boldHeadings"><span></span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Placement</h3>
+      <div class="row col">
+        <label>Fill order</label>
+        <div class="chips" data-key="order">
+          <button data-value="rows">Across, row by row</button>
+          <button data-value="cols">Down, column by column</button>
+        </div>
+      </div>
+      <div class="row">
+        <label>Start every answer in a new box</label>
+        <label class="switch"><input type="checkbox" data-key="newBoxEach"><span></span></label>
+      </div>
+      <div class="row">
+        <label>Gap between answers <small>(lines)</small></label>
+        <div class="stepper" data-key="gap" data-min="0" data-max="3" data-step="0.5"></div>
+      </div>
+      <div class="row">
+        <label>Page margin <small>(mm)</small></label>
+        <div class="stepper" data-key="margin" data-min="0" data-max="25" data-step="1"></div>
+      </div>
+      <div class="row">
+        <label>Space inside boxes <small>(mm)</small></label>
+        <div class="stepper" data-key="padding" data-min="0" data-max="6" data-step="0.5"></div>
+      </div>
+      <div class="row">
+        <label>Border thickness <small>(mm)</small></label>
+        <div class="stepper" data-key="border" data-min="0.1" data-max="1" data-step="0.1"></div>
+      </div>
+    </section>
+
+    <button class="ghost wide" id="btnResetSettings">Reset to 4 rows × 5 columns, 10 pt</button>
+  </main>
+
+  <!-- Floating add button -->
+  <button class="fab" id="fab" aria-label="Add">
+    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+
+  <!-- Bottom navigation -->
+  <nav class="bottomnav">
+    <button class="active" data-tab="tabAnswers">
+      <svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6M9 13h6"/></svg>
+      Answers
+    </button>
+    <button data-tab="tabPreview">
+      <svg viewBox="0 0 24 24"><path d="M3 4h8v16H3zM13 4h8v7h-8zM13 13h8v7h-8z"/></svg>
+      Preview
+    </button>
+    <button data-tab="tabSettings">
+      <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      Layout
+    </button>
+  </nav>
+</div>
+
+<!-- Add menu -->
+<div class="sheet-backdrop" id="addMenu">
+  <div class="sheet small">
+    <div class="grabber"></div>
+    <button class="menu-item" data-action="new">
+      <span class="mi-icon"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></span>
+      <span><b>Write an answer</b><small>Type or paste one answer</small></span>
+    </button>
+    <button class="menu-item" data-action="paste">
+      <span class="mi-icon"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM6 6h2m8 0h2v14H6V6"/></svg></span>
+      <span><b>Paste many answers</b><small>Split them into separate answers automatically</small></span>
+    </button>
+    <button class="menu-item" data-action="import">
+      <span class="mi-icon"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M12 11v6m-3-3l3 3 3-3"/></svg></span>
+      <span><b>Open a text file</b><small>.txt, .py, .js, .html …</small></span>
+    </button>
+  </div>
+</div>
+<input type="file" id="fileInput" accept=".txt,.py,.js,.html,.css,.json,.java,.c,.cpp,.md,text/*" hidden>
+
+<!-- Answer editor -->
+<div class="editor" id="editor">
+  <header class="topbar">
+    <button class="icon-btn" id="edBack" aria-label="Done">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="ed-title">
+      <b id="edHeading">Answer</b>
+      <small id="edFit"></small>
+    </div>
+    <button class="icon-btn" id="edDelete" aria-label="Delete answer">
+      <svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>
+    </button>
+  </header>
+  <textarea id="edText" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="# Title of the answer&#10;Write the answer here…"></textarea>
+  <div class="keyrow" id="keyrow">
+    <button data-ins="  ">Tab</button>
+    <button data-ins="# ">#</button>
+    <button data-ins="{">{</button>
+    <button data-ins="}">}</button>
+    <button data-ins="(">(</button>
+    <button data-ins=")">)</button>
+    <button data-ins="[">[</button>
+    <button data-ins="]">]</button>
+    <button data-ins=";">;</button>
+    <button data-ins="&quot;">"</button>
+    <button data-ins="=">=</button>
+    <button data-ins="&lt;">&lt;</button>
+    <button data-ins="&gt;">&gt;</button>
+    <button data-ins="/">/</button>
+    <button data-ins=":">:</button>
+    <button data-ins="_">_</button>
+  </div>
+</div>
+
+<!-- Paste many -->
+<div class="sheet-backdrop" id="pasteSheet">
+  <div class="sheet tall">
+    <div class="grabber"></div>
+    <h3>Paste answers</h3>
+    <div class="chips" id="splitMode">
+      <button data-value="hash" class="on">Empty line + # starts an answer</button>
+      <button data-value="blank">Split at empty lines</button>
+      <button data-value="one">Keep as one</button>
+    </div>
+    <textarea id="pasteText" spellcheck="false" autocapitalize="off" placeholder="# Insertion Sort&#10;arr = [12, 11, 13, 5, 6]&#10;…&#10;&#10;# Factorial using Recursion&#10;def factorial(n):&#10;…"></textarea>
+    <p class="hint" id="pasteCount">0 answers found</p>
+    <div class="sheet-actions">
+      <button class="ghost" data-close>Cancel</button>
+      <button class="primary" id="pasteAdd">Add answers</button>
+    </div>
+  </div>
+</div>
+
+<!-- My sheets -->
+<div class="sheet-backdrop" id="docsSheet">
+  <div class="sheet tall">
+    <div class="grabber"></div>
+    <h3>My sheets</h3>
+    <div class="doc-list" id="docList"></div>
+    <div class="sheet-actions">
+      <button class="primary" id="docNew">New sheet</button>
+    </div>
+  </div>
+</div>
+
+<!-- Prompt dialog -->
+<div class="dialog-backdrop" id="dialog">
+  <div class="dialog">
+    <h3 id="dlgTitle"></h3>
+    <p id="dlgText"></p>
+    <input id="dlgInput" type="text">
+    <div class="sheet-actions">
+      <button class="ghost" id="dlgCancel">Cancel</button>
+      <button class="primary" id="dlgOk">OK</button>
+    </div>
+  </div>
+</div>
+
+<div class="snackbar" id="snackbar"><span id="snackText"></span><button id="snackAction"></button></div>
+
+<!-- Hidden area used to measure how much text fits in a box -->
+<div id="measureRoot" aria-hidden="true"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
